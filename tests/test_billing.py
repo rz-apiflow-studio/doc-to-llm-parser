@@ -17,14 +17,15 @@ def test_extra_pages_calculation() -> None:
 
 
 @pytest.mark.asyncio
-async def test_billing_actor_start_and_normal_document() -> None:
+async def test_billing_actor_start_noop_and_normal_document() -> None:
     recorded: list[tuple[str, int]] = []
 
     async def fake_charge(*, event_name: str, count: int = 1) -> None:
         recorded.append((event_name, count))
 
     billing = BillingManager(charge_fn=fake_charge)
-    await billing.charge_actor_start()
+    # Safe no-op by default so platform built-in `apify-actor-start` is never double-charged
+    assert await billing.charge_actor_start() is False
 
     normal_result = {
         "status": "ok",
@@ -34,7 +35,6 @@ async def test_billing_actor_start_and_normal_document() -> None:
 
     assert charged == {"document-parsed": 1, "extra-pages": 2}
     assert recorded == [
-        ("actor-start", 1),
         ("document-parsed", 1),
         ("extra-pages", 2),
     ]

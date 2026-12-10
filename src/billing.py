@@ -24,8 +24,9 @@ def calculate_extra_pages_units(pages: int) -> int:
 class BillingManager:
     """Wraps Apify Actor.charge() with dual-tier PPE rules and scanned-PDF free fallback."""
 
-    def __init__(self, charge_fn: ChargeCallable | None = None) -> None:
+    def __init__(self, charge_fn: ChargeCallable | None = None, *, enable_custom_start_event: bool = False) -> None:
         self._charge_fn = charge_fn
+        self._enable_custom_start_event = enable_custom_start_event
 
     async def _charge(self, event_name: str, count: int = 1) -> bool:
         if count <= 0:
@@ -41,7 +42,12 @@ class BillingManager:
             return False
 
     async def charge_actor_start(self) -> bool:
-        """Charge the one-time actor-start event."""
+        """Safe no-op by default because Apify's built-in `apify-actor-start` charges startup automatically.
+
+        Prevents accidental double-charging when platform startup billing is enabled.
+        """
+        if not self._enable_custom_start_event:
+            return False
         return await self._charge("actor-start", count=1)
 
     async def charge_for_result(self, result: dict[str, Any]) -> dict[str, int]:

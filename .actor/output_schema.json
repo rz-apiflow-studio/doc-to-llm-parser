@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Parsed Documents Output",
+  "description": "Structured LLM-ready Markdown, JSON tables, optional RAG chunks, and metadata for each parsed document.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Parsed Documents Dataset",
+      "description": "Default dataset containing all parsed document items in JSON format.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
