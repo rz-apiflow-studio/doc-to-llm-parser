@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rz-apiflow-studio/doc-to-llm-parser",
   "title": "PDF & Office Document-to-LLM Parser MCP",
-  "description": "Converts PDF, DOCX, PPTX, XLSX, CSV, and HTML documents into clean LLM-ready Markdown, structured JSON tables, and overlapping RAG chunks.",
+  "description": "Convert PDF, DOCX, PPTX, XLSX, CSV & HTML into clean LLM Markdown, JSON tables & RAG chunks.",
   "repository": {
     "url": "https://github.com/rz-apiflow-studio/doc-to-llm-parser",
     "source": "github"
@@ -10,7 +10,7 @@
   "version": "1.0.0",
   "remotes": [
     {
-      "transportType": "streamable-http",
+      "type": "streamable-http",
       "url": "https://apiflow-studio--doc-to-llm-parser.apify.actor/mcp"
     }
   ]
