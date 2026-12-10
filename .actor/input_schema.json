@@ -21,22 +21,7 @@
       "type": "array",
       "description": "Optional list of inline Base64-encoded files. Each item must be an object with 'filename' and 'base64' (raw or data URI). Max 50 MB decoded.",
       "editor": "json",
-      "default": [],
-      "items": {
-        "type": "object",
-        "properties": {
-          "filename": {
-            "type": "string"
-          },
-          "base64": {
-            "type": "string"
-          },
-          "contentType": {
-            "type": "string"
-          }
-        },
-        "required": ["filename", "base64"]
-      }
+      "default": []
     },
     "extractTables": {
       "title": "Extract Structured Tables",
