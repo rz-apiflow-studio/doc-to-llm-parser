@@ -24,6 +24,7 @@ Engineered to run reliably inside **512 MB RAM** with zero Tesseract/OCR bloat, 
 - **Zero-Surprise Scanned PDF Fallback**:
   - Automatically detects scanned/image-only PDFs (average `< 30` extractable characters/page with embedded images).
   - Returns `status: "warning_scanned_pdf"` and `isScannedPdf: true` with a clear explanation — and **charges $0 for `document-parsed`**.
+  - Need OCR for scanned pages, receipts, invoices, or QR/barcodes? Use our lightweight companion Actor: **[Image OCR, Receipt/Invoice & QR/Barcode Extractor MCP](https://apify.com/apiflow-studio/image-ocr-mcp)**.
 
 ---
 

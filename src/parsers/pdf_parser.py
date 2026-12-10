@@ -147,7 +147,9 @@ def parse_pdf(file_path: Path, options: ParseOptions) -> RawParseOutput:
         if is_scanned:
             warnings.append(
                 "Detected scanned or image-only PDF (average < 30 extractable characters/page with embedded images). "
-                "OCR is intentionally omitted for speed and low memory usage. No document-parsed fee was charged."
+                "OCR is intentionally omitted for speed and low memory usage. No document-parsed fee was charged. "
+                "For scanned images, receipts, or OCR extraction, try our companion OCR Actor: "
+                "https://apify.com/apiflow-studio/image-ocr-mcp"
             )
             return RawParseOutput(
                 fmt="pdf",
