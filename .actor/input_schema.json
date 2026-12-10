@@ -1,0 +1,86 @@
+{
+  "title": "PDF & Office Document-to-LLM Parser Input",
+  "description": "Provide document URLs and/or Base64-encoded inline files to parse into LLM-ready Markdown, structured JSON tables, and optional RAG chunks.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Document URLs",
+      "type": "array",
+      "description": "List of public HTTP/HTTPS URLs pointing to PDF, DOCX, PPTX, XLSX, CSV, HTML, TXT, or Markdown files (max 50 MB each).",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "files": {
+      "title": "Inline Base64 Files",
+      "type": "array",
+      "description": "Optional list of inline Base64-encoded files. Each item must be an object with 'filename' and 'base64' (raw or data URI). Max 50 MB decoded.",
+      "editor": "json",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "base64": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string"
+          }
+        },
+        "required": ["filename", "base64"]
+      }
+    },
+    "extractTables": {
+      "title": "Extract Structured Tables",
+      "type": "boolean",
+      "description": "Extract tables into structured JSON (headers + rows) alongside clean Markdown output.",
+      "default": true
+    },
+    "enableChunking": {
+      "title": "Enable RAG Chunking",
+      "type": "boolean",
+      "description": "Split the extracted Markdown into overlapping chunks ready for vector databases and RAG pipelines.",
+      "default": false
+    },
+    "chunkSize": {
+      "title": "RAG Chunk Size (characters)",
+      "type": "integer",
+      "description": "Maximum target size of each RAG chunk in characters (when Enable RAG Chunking is true).",
+      "default": 1000,
+      "minimum": 100,
+      "maximum": 32000
+    },
+    "chunkOverlap": {
+      "title": "RAG Chunk Overlap (characters)",
+      "type": "integer",
+      "description": "Number of overlapping characters between consecutive chunks (must be smaller than Chunk Size).",
+      "default": 200,
+      "minimum": 0,
+      "maximum": 16000
+    },
+    "maxPages": {
+      "title": "Max PDF Pages",
+      "type": "integer",
+      "description": "Maximum number of pages to parse per PDF document (hard-capped at 300 pages for 512MB memory safety).",
+      "default": 300,
+      "minimum": 1,
+      "maximum": 300
+    },
+    "timeoutSeconds": {
+      "title": "Download Timeout (seconds)",
+      "type": "integer",
+      "description": "HTTP timeout in seconds when downloading external URLs.",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 120
+    }
+  }
+}

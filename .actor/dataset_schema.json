@@ -1,0 +1,96 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "source": {
+        "type": "string",
+        "description": "Source URL or inline file identifier"
+      },
+      "filename": {
+        "type": "string",
+        "description": "Resolved filename of the document"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["ok", "warning_scanned_pdf", "warning_empty", "error"],
+        "description": "Parsing outcome status"
+      },
+      "format": {
+        "type": "string",
+        "description": "Detected document format (pdf, docx, pptx, xlsx, csv, html, txt, md, unknown)"
+      },
+      "markdown": {
+        "type": "string",
+        "description": "Clean LLM-ready Markdown extracted from the document"
+      },
+      "tables": {
+        "type": "array",
+        "description": "Structured JSON tables extracted from the document",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": { "type": "integer" },
+            "location": { "type": "string" },
+            "headers": { "type": "array", "items": { "type": "string" } },
+            "rows": {
+              "type": "array",
+              "items": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      },
+      "chunks": {
+        "type": "array",
+        "description": "Optional RAG chunks with character and token counts",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": { "type": "integer" },
+            "text": { "type": "string" },
+            "charCount": { "type": "integer" },
+            "estimatedTokens": { "type": "integer" }
+          }
+        }
+      },
+      "metadata": {
+        "type": "object",
+        "properties": {
+          "format": { "type": "string" },
+          "pages": { "type": "integer" },
+          "charCount": { "type": "integer" },
+          "estimatedTokens": { "type": "integer" },
+          "tableCount": { "type": "integer" },
+          "chunkCount": { "type": "integer" },
+          "isScannedPdf": { "type": "boolean" },
+          "warnings": { "type": "array", "items": { "type": "string" } },
+          "processingMs": { "type": "integer" }
+        }
+      },
+      "error": {
+        "type": ["string", "null"],
+        "description": "Error message if parsing failed"
+      }
+    },
+    "required": ["source", "filename", "status", "format", "markdown", "tables", "chunks", "metadata"]
+  },
+  "views": {
+    "overview": {
+      "title": "Parsed Documents Overview",
+      "transformation": {
+        "fields": ["filename", "status", "format", "metadata", "error"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "filename": { "label": "Filename", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "format": { "label": "Format", "format": "text" },
+          "metadata": { "label": "Metadata", "format": "object" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}

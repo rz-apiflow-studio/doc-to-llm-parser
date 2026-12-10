@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "doc-to-llm-parser",
+  "title": "PDF & Office Document-to-LLM Parser (MCP + Batch)",
+  "description": "Fast, memory-safe PDF, DOCX, PPTX, XLSX, CSV, HTML, TXT & Markdown parser that converts documents into clean LLM-ready Markdown, structured JSON tables, and optional RAG chunks. Supports Batch runs and Standby HTTP/MCP JSON-RPC.",
+  "version": "1.0",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "usesStandbyMode": true,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
