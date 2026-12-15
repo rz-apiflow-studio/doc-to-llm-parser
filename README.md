@@ -1,6 +1,7 @@
 # PDF Text Extractor & Office to Markdown (MCP)
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/rz-apiflow-studio/doc-to-llm-parser/badge)](https://glama.ai/mcp/servers/rz-apiflow-studio/doc-to-llm-parser)
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.rz-apiflow-studio/doc-to-llm-parser/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.rz-apiflow-studio/doc-to-llm-parser)
 
 Convert **PDF**, **DOCX**, **PPTX**, **XLSX**, **CSV**, **HTML**, **TXT**, and **Markdown** documents into clean, token-efficient **LLM-ready Markdown**, **structured JSON tables**, and **RAG-ready chunks** — in **Batch mode** or real-time **Standby HTTP & MCP (Model Context Protocol)** mode.
 
