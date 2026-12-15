@@ -1,10 +1,23 @@
-# PDF & Office Document-to-LLM Parser (MCP + Batch)
+# PDF Text Extractor & Office to Markdown (MCP)
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/rz-apiflow-studio/doc-to-llm-parser/badge)](https://glama.ai/mcp/servers/rz-apiflow-studio/doc-to-llm-parser)
 
 Convert **PDF**, **DOCX**, **PPTX**, **XLSX**, **CSV**, **HTML**, **TXT**, and **Markdown** documents into clean, token-efficient **LLM-ready Markdown**, **structured JSON tables**, and **RAG-ready chunks** — in **Batch mode** or real-time **Standby HTTP & MCP (Model Context Protocol)** mode.
 
-Engineered to run reliably inside **512 MB RAM** with zero Tesseract/OCR bloat, built-in **SSRF protection**, and a **100% free fallback for scanned/image-only PDFs**.
+Engineered to run reliably inside **512 MB RAM** with zero Tesseract/OCR bloat, built-in **SSRF protection**, and **no document parse fee on scanned PDFs or errors**.
+
+---
+
+## One-Click MCP Install (No API Key Needed — OAuth)
+
+Connect this **Apify Hosted Remote MCP Server** directly to your AI coding assistant or agent with zero manual token setup (OAuth sign-in via Apify):
+
+[![Install in Cursor](https://img.shields.io/badge/Install%20in-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white)](cursor://anysphere.cursor-deeplink/mcp/install?name=doc-to-llm-parser&config=eyJ1cmwiOiJodHRwczovL21jcC5hcGlmeS5jb20%2FdG9vbHM9YXBpZmxvdy1zdHVkaW8vZG9jLXRvLWxsbS1wYXJzZXIifQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/Install%20in-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](vscode:mcp/install?%7B%22name%22%3A%22doc-to-llm-parser%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.apify.com%3Ftools%3Dapiflow-studio%2Fdoc-to-llm-parser%22%7D)
+[![Run on Apify Store](https://img.shields.io/badge/Run%20on-Apify%20Store-00C271?style=for-the-badge&logo=apify&logoColor=white)](https://apify.com/apiflow-studio/doc-to-llm-parser)
+
+- **Apify Hosted Remote MCP URL**: `https://mcp.apify.com?tools=apiflow-studio/doc-to-llm-parser`
+- **Apify Store**: [https://apify.com/apiflow-studio/doc-to-llm-parser](https://apify.com/apiflow-studio/doc-to-llm-parser)
 
 ---
 
@@ -138,11 +151,11 @@ When running in **Apify Standby Mode**, the Actor exposes:
 
 ## Transparent Pay-Per-Event (PPE) Pricing
 
-This Actor uses Apify's transparent **Pay-Per-Event** model:
+This Actor uses Apify's transparent **Pay-Per-Event** model with automatic Bronze, Silver, and Gold+ tier discounts:
 
-1. **`actor-start`**: Charged once per Actor run startup.
-2. **`document-parsed`**: Charged once per successfully parsed **text-extractable** document (includes up to 20 pages).
-3. **`extra-pages`**: For PDFs exceeding 20 pages, charged once per additional 20-page block (`ceil((pages - 20) / 20)`).
-4. **Free Guarantees**:
+1. **`apify-actor-start`**: `$0.00005` per Actor run startup (volume discounts down to `$0.000035`).
+2. **`document-parsed`**: `$0.005` per successfully parsed **text-extractable** document (includes up to 20 pages; tier discounts down to `$0.0035`).
+3. **`extra-pages`**: `$0.003` per additional 20-page block for PDFs exceeding 20 pages (`ceil((pages - 20) / 20)`; tier discounts down to `$0.0021`).
+4. **No Document Parse Fee on Scanned PDFs or Errors**:
    - **Scanned / image-only PDFs** (`status: "warning_scanned_pdf"`): **$0** `document-parsed` fee.
    - **Failed / corrupted / encrypted / empty files**: **$0** `document-parsed` fee.
